@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pq el futbol es lo mejor</title>
+  <style>
+    :root {
+      --pink-1: #fff0f6;
+      --pink-2: #ffd6e7;
+      --pink-3: #ffb3d1;
+      --pink-4: #ff8fbc;
+      --pink-5: #ff5fa2;
+      --pink-6: #e9488d;
+      --rose: #c93674;
+      --wine: #7d214b;
+      --text: #5a1b39;
+      --white: #ffffff;
+      --shadow: 0 20px 40px rgba(201, 54, 116, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255, 192, 218, 0.7), transparent 26%),
+        linear-gradient(135deg, var(--pink-1), var(--pink-2) 35%, #ffc4dd 65%, #ffe4ef);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-hearts,
+    .floating-flowers {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart,
+    .flower {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0.32;
+      user-select: none;
+    }
+
+    .heart {
+      color: #ff4f97;
+      font-size: clamp(1.1rem, 2vw, 1.8rem);
+    }
+
+    .flower {
+      color: #ff8ab5;
+      font-size: clamp(1.3rem, 2.2vw, 2rem);
+    }
+
+    .heart:nth-child(1) { left: 6%; animation-duration: 11s; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 18%; animation-duration: 14s; animation-delay: -4s; }
+    .heart:nth-child(3) { left: 31%; animation-duration: 10s; animation-delay: -1s; }
+    .heart:nth-child(4) { left: 50%; animation-duration: 13s; animation-delay: -6s; }
+    .heart:nth-child(5) { left: 68%; animation-duration: 12s; animation-delay: -2s; }
+    .heart:nth-child(6) { left: 85%; animation-duration: 15s; animation-delay: -8s; }
+
+    .flower:nth-child(1) { left: 10%; animation-duration: 18s; animation-delay: -3s; }
+    .flower:nth-child(2) { left: 40%; animation-duration: 16s; animation-delay: -7s; }
+    .flower:nth-child(3) { left: 73%; animation-duration: 20s; animation-delay: -11s; }
+    .flower:nth-child(4) { left: 90%; animation-duration: 17s; animation-delay: -5s; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.34;
+      }
+      100% {
+        transform: translateY(-20vh) scale(1.15) rotate(10deg);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1150px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--rose);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.2rem;
+    }
+
+    h1, h2 {
+      margin: 0;
+      line-height: 1.08;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.6rem);
+      color: var(--wine);
+      text-shadow: 0 4px 14px rgba(255, 255, 255, 0.6);
+    }
+
+    .hero h1 span {
+      color: var(--pink-6);
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.8;
+      max-width: 620px;
+      margin: 1.4rem 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.7rem;
+    }
+
+    .btn {
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 1.6rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      box-shadow: 0 14px 30px rgba(233, 72, 141, 0.22);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-5), var(--pink-6));
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--rose);
+      border: 1px solid rgba(201, 54, 116, 0.15);
+    }
+
+    .hero-card,
+    .message-card,
+    .gallery-card,
+    .quote-card {
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card {
+      padding: 1.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .hero-card::before {
+      width: 180px;
+      height: 180px;
+      top: -60px;
+      right: -40px;
+    }
+
+    .hero-card::after {
+      width: 120px;
+      height: 120px;
+      bottom: -35px;
+      left: -20px;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      min-height: 450px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px dashed rgba(201, 54, 116, 0.35);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 209, 231, 0.85)),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 143, 188, 0.1),
+          rgba(255, 143, 188, 0.1) 14px,
+          rgba(255, 255, 255, 0.3) 14px,
+          rgba(255, 255, 255, 0.3) 28px
+        );
+      display: grid;
+      place-items: center;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .photo-placeholder > img,
+    .mini-photo > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder > img {
+      animation: softZoom 6s ease-in-out infinite;
+    }
+
+    .mini-photo > img {
+      animation: softZoom 7s ease-in-out infinite;
+    }
+
+    .placeholder-content {
+      width: 100%;
+      text-align: center;
+      padding: 2rem;
+      color: var(--rose);
+    }
+
+    .placeholder-content img {
+      width: min(100%, 340px);
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 1rem;
+      border-radius: 18px;
+      animation: softZoom 6s ease-in-out infinite;
+    }
+
+    .placeholder-content .icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .placeholder-content strong {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .placeholder-content code {
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.2rem 0.45rem;
+      border-radius: 8px;
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes softZoom {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .section {
+      padding: 2rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--wine);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title p {
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .message-grid,
+    .gallery-grid,
+    .quotes-grid {
+      display: grid;
+      gap: 1.3rem;
+    }
+
+    .message-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .message-card,
+    .quote-card {
+      padding: 1.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-card::after,
+    .quote-card::after {
+      content: "❤";
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.2rem;
+      color: rgba(233, 72, 141, 0.22);
+    }
+
+    .message-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      color: var(--rose);
+      font-size: 1.15rem;
+    }
+
+    .message-card p,
+    .quote-card p {
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .gallery-card {
+      padding: 1rem;
+    }
+
+    .mini-photo {
+      min-height: 260px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px dashed rgba(201, 54, 116, 0.28);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 215, 231, 0.88));
+      display: grid;
+      place-items: center;
+      animation: gentleFloat 4.8s ease-in-out infinite;
+    }
+
+    .mini-photo span {
+      display: block;
+      text-align: center;
+      padding: 1.4rem;
+      color: var(--rose);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .gallery-card h3 {
+      text-align: center;
+      margin: 1rem 0 0.4rem;
+      color: var(--wine);
+    }
+
+    .gallery-card p {
+      text-align: center;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .quotes-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .flower-line {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .photo-placeholder {
+        min-height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+    <span class="heart">❤</span>
+  </div>
+
+  <div class="floating-flowers" aria-hidden="true">
+    <span class="flower">✿</span>
+    <span class="flower">❀</span>
+    <span class="flower">✿</span>
+    <span class="flower">❀</span>
+  </div>
+
+  <main class="page">
+    <section class="hero" id="inicio">
+      <div class="hero-text">
+        <span class="badge">Hecho con mucho cariño 💗</span>
+        <h1>Para <span> Camila Marin</span>, Maria Fernandez</h1>
+        <p>
+          Esta pagina la hago con el proposito no de solo que sea algo bonito y diferente, si no de tambien recordarte lo 
+          mucho q te quiero y lo que me gusta demostrartelo y decirtelo bastante, hasta la hago de color rosa para que cuando la veas te puedad identificar con este color. esa sonrisa tuya ilumina, tu forma de ser me encanta y tu presencia vuelve todo más bonito.
+        </p>
+        <p>
+          Y bueno adelante dejo que sigas viendo caebezona
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#mensajes">Ver los super mensajes </a>
+          <a class="btn btn-secondary" href="#galeria">Ver las fotos</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="photo-placeholder">
+          <!-- Solo quité la barra inicial de la ruta para que funcione en local: nose/archivo.jpg -->
+          <div class="placeholder-content">
+            <span class="icon">📸💖</span>
+            <strong><img src="verde.jpg" alt="Foto verde"></strong>
+            <p><img src="rosado.jpg" alt="Foto rosada"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mensajes">
+      <div class="section-title">
+        <h2>mensajeeeeees</h2>
+        <p>
+          Aca te quiero dejar unos mensajes para expresar algunas pocas cosas de las muchas q pienso de ti 
+        </p>
+      </div>
+
+      <div class="message-grid">
+        <article class="message-card">
+          <h3>Tu mirada ✨</h3>
+          <p>Lo que pienso de tu mirada es mucho la verdad, las miradas significan mucho, y lo q pienso de la tuya es bastante, como te lo he dicho tienes unos ojos muy hermosos, y espero q me sigan viendo como los miro yo </p>
+        </article>
+
+        <article class="message-card">
+          <h3>Tu esencia 🌸</h3>
+          <p>Eres de esas personas que hacen que todo se vea mejor, tu presencia tan alegre hace todo mucho más bonito con solo llegar a un lugar.</p>
+        </article>
+
+        <article class="message-card">
+          <h3>Tu sonrisa 💕</h3>
+          <p>Tu sonrisa tambien  tambien ilustra mucho para mi la verdad, verte sonreir me alegra el dia, las mañans y si es posible las noches tambien, espero nunca dejes de sonreir y sigas siendo esa niña tan alegre </p>
+        </article>
+
+        <article class="message-card">
+          <h3>Lo que provocas 💓</h3>
+          <p>No se si sabes lo que provcas en mi, como dije anteriormente con tan sola tu presencia me hace muy feliz, lo provocas es que mi mundo cuando estoy contigo se me olvidan los problemas y las preocupaciones </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="section-title">
+        <h2>Galeria de fotos</h2>
+        <p>
+          Aca te dejo fotos que me gustannnnnnnnnnnnnnn
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="mini-photo">
+            <img src="fav.jpg" alt="Mi foto favorita">
+             <span>ignora esto<br />es para q la imagen quede bien acomodada.</span>
+          </div>
+          <h3>Mi foto favoritaa</h3>
+          <p>Desde q vi esa foto se volvio mi favorita por lo hermosa q te ves .</p>
+        </article>
+
+        <article class="gallery-card">
+          <div class="mini-photo">
+            <img src="losdos.jpg" alt="Foto de los dos">
+            <span>ignora esto<br />es para q la imagen quede bien acomodada.</span>
+          </div>
+          <h3>Momento que me gusto mucho</h3>
+          <p>Desde ese dia ese momento siempre esta en mi cabeza.</p>
+        </article>
+
+        <article class="gallery-card">
+          <div class="mini-photo">
+            <img src="cuhao.jpg" alt="Foto cuchao">
+            <span>ignora esto<br />es para q la imagen quede bien acomodada.</span>
+          </div>
+          <h3>Cuchao</h3>
+          <p>Y bueno otra foto con una camisa que solo te queda a ti.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="frases">
+      <div class="section-title">
+        <h2>Frases</h2>
+        <p>
+          Aca te dejo unas frases que te quiero dedicar 
+        </p>
+      </div>
+
+      <div class="quotes-grid">
+        <article class="quote-card">
+          <p>“Te dolio?, cuando te caiste del cielo .”</p>
+        </article>
+        <article class="quote-card">
+          <p>“Entre tantas flores, seguirías siendo la más hermosa del jardín.”</p>
+        </article>
+        <article class="quote-card">
+          <p>“No hace falta exagerar cuando se habla de ti, porque tú sola ya eres algo precioso.”</p>
+        </article>
+      </div>
+
+      <div class="flower-line" aria-hidden="true">
+        <span>🌸</span>
+        <span>💖</span>
+        <span>🌷</span>
+        <span>💕</span>
+        <span>🌺</span>
+        <span>💗</span>
+        <span>🌹</span>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Hecho con mucho cariño por Joseph David Camargo Cepeda y ayuda de mi amigo chatgpt para hacer el codidgo de la pagina . 💕
+    </footer>
+  </main>
+</body>
+</html>
